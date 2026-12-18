@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MCA Placement Brochure Generator & Management System
 
-## Getting Started
+A web application that collects student academic profiles and dynamically generates standardized, print-ready single-page placement brochures. It provides administrators with customizable form settings, real-time submission management, and automated PDF/print brochure formatting.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- **Student Submission Form (`/`)**:
+  - Collects personal details, contact info, educational qualifications (UG, PG, and custom sub-categories), certifications, technical expertise, internships, projects, strengths, and custom admin-configured fields.
+  - Built-in client-side profile image resizing/compression via HTML5 Canvas.
+  - Automatic draft persistence (`localStorage`) so partially filled forms are restored if the user leaves and returns, and cleared upon submission.
+- **Automated Brochure Rendering (`/brochure`, `/admin/[id]/print`)**:
+  - Fixed-proportion brochure card layout with dynamic multi-column density auto-fitting.
+  - Header typography scales dynamically so long student names stay on a single line strictly inside the blue header area.
+  - Dedicated print/PDF export view.
+- **Admin Dashboard (`/admin`, `/admin/login`)**:
+  - Protected by Firebase Authentication and HTTP-only session cookies.
+  - View, edit, sort (ascending by register number), and manage student submissions and generated brochures.
+  - Dynamic **Form Settings** to enable/disable fields, toggle multiple-entry (`+`) fields, rename labels/sections, and add custom fields or education sub-categories that sync across the form, view/edit modals, and brochure.
+
+---
+
+## Tools & Technologies Used
+
+- **Next.js 16** (App Router, API Routes, Middleware)
+- **React & TypeScript**
+- **Firebase Authentication**
+- **Cloud Firestore**
+- **CSS3** (Custom responsive & print layout styling)
+- **HTML5 Canvas** (Client-side image compression)
+- **Browser `localStorage`** (Form draft auto-save/auto-fill)
+- **Node.js & Git / GitHub**
+
+---
+
+## Project Structure
+
+```text
+├── app/
+│   ├── page.tsx                        # Student submission form
+│   ├── brochure/page.tsx               # Brochure redirect / view
+│   ├── admin/
+│   │   ├── page.tsx                    # Admin dashboard (Submissions, Brochures, Form Settings)
+│   │   ├── login/page.tsx              # Admin login page
+│   │   └── [id]/
+│   │       ├── page.tsx                # Individual student edit view
+│   │       └── print/page.tsx          # Print / PDF export view
+│   ├── api/
+│   │   ├── auth/route.ts               # Session cookie authentication API
+│   │   ├── logout/route.ts             # Logout API
+│   │   ├── config/route.ts             # Dynamic form settings API
+│   │   └── students/
+│   │       ├── route.ts                # List & create student records
+│   │       └── [id]/route.ts           # Get, update, delete student record
+│   ├── components/
+│   │   └── StudentBrochureCard.tsx     # Dynamic auto-fitting brochure card
+│   ├── globals.css                     # Form, dashboard, brochure, and print styles
+│   └── layout.tsx                      # Root layout
+├── components/
+│   └── Navbar.tsx                      # Top navigation bar
+├── lib/
+│   ├── firebase.ts                     # Firebase & Firestore initialization
+│   ├── auth-check.ts                   # Server-side admin session validation
+│   └── parsers.ts                      # Data parsers & link renderer
+└── middleware.ts                       # Edge protection for /admin routes
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
